@@ -11,8 +11,9 @@ final class DownloadFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments += arguments
         addUIInterruptionMonitor(withDescription: "Permission alert") { alert in
-            for title in ["Allow Full Access", "Allow", "OK", "允许完全访问", "允许", "好"] where alert.buttons[title].exists {
-                alert.buttons[title].tap()
+            // Some system alerts label more than one button the same way; any of them will do.
+            for title in ["Allow Full Access", "Allow", "OK", "允许完全访问", "允许", "好"] where alert.buttons[title].firstMatch.exists {
+                alert.buttons[title].firstMatch.tap()
                 return true
             }
             return false
@@ -151,6 +152,26 @@ final class DownloadFlowUITests: XCTestCase {
 
     func testTumblrLargeFile() throws {
         try runFullFlow("https://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes")
+    }
+
+    /// The ⚙ menu opens X's own login page in a sheet; cancelling it leaves the app usable.
+    func testXLoginSheet() throws {
+        let app = launchApp()
+        let menu = app.buttons["settingsMenu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 15))
+        menu.tap()
+        let login = app.buttons["Log in to X…"]
+        XCTAssertTrue(login.waitForExistence(timeout: 5), "the menu has no X login")
+        XCTAssertTrue(app.buttons["Log in to Instagram…"].exists, "the menu lost the Instagram login")
+        login.tap()
+        let webView = app.webViews.firstMatch
+        XCTAssertTrue(webView.waitForExistence(timeout: 15), "the login sheet did not open")
+        let usernameField = webView.textFields.firstMatch
+        if !usernameField.waitForExistence(timeout: 30) { record(app, "x-login") }
+        XCTAssertTrue(usernameField.exists, "X's login form did not load")
+        app.navigationBars.buttons["Cancel"].tap()
+        XCTAssertTrue(webView.waitForNonExistence(timeout: 10), "the login sheet did not close")
+        assertResponsive(app)
     }
 
     func testTwoDownloadsBackToBack() throws {

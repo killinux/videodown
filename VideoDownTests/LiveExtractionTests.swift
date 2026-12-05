@@ -23,6 +23,25 @@ final class LiveExtractionTests: XCTestCase {
         XCTAssertNotNil(items[0].duration)
     }
 
+    /// What x.com's own page gives a guest: the video for a public post, a login requirement for an age-restricted one.
+    /// The logged-in path reads the same kind of page, sent with the account's cookies.
+    func testXPostPageAsGuest() async throws {
+        func page(_ id: String) async throws -> (String, Int) {
+            let (html, response) = try await HTTPClient.shared.text(URL(string: "https://x.com/i/status/\(id)")!, headers: ["User-Agent": XExtractor.mobileUserAgent])
+            return (html, response.statusCode)
+        }
+        let source = URL(string: "https://x.com/i/status/1")!
+        let (html, status) = try await page("1577855540407197696")
+        let items = try XExtractor.items(fromPage: html, status: status, id: "1577855540407197696", sourceURL: source, loggedIn: false)
+        XCTAssertEqual(items.count, 1)
+        XCTAssertEqual(items[0].formats.first?.url.host, "video.twimg.com")
+
+        let (restricted, restrictedStatus) = try await page("1575199173472927762")
+        XCTAssertThrowsError(try XExtractor.items(fromPage: restricted, status: restrictedStatus, id: "1575199173472927762", sourceURL: source, loggedIn: false)) { error in
+            XCTAssertEqual(error as? ExtractorError, .loginRequired)
+        }
+    }
+
     func testTumblr() async throws {
         let items = try await ExtractorRegistry.shared.extract("https://tatianamaslanydaily.tumblr.com/post/54196191430/orphan-black-dvd-extra-behind-the-scenes")
         XCTAssertEqual(items.count, 1)

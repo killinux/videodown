@@ -79,6 +79,21 @@ struct JSON: @unchecked Sendable {
         return nil
     }
 
+    /// Depth-first search for the first object (dictionary) at or below this value that satisfies `predicate`.
+    func firstObject(where predicate: (JSON) -> Bool) -> JSON? {
+        if let dictionary = raw as? [String: Any] {
+            if predicate(self) { return self }
+            for value in dictionary.values {
+                if let found = JSON(value).firstObject(where: predicate) { return found }
+            }
+        } else if let array = raw as? [Any] {
+            for value in array {
+                if let found = JSON(value).firstObject(where: predicate) { return found }
+            }
+        }
+        return nil
+    }
+
     var urlValue: URL? {
         guard let string, !string.isEmpty else { return nil }
         return URL(string: string)

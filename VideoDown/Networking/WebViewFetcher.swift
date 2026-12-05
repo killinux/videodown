@@ -261,29 +261,44 @@ final class WebViewFetcher: NSObject, WKNavigationDelegate, WKScriptMessageHandl
 enum CookieSync {
     @MainActor
     static func copyWebViewCookies(matchingHost fragment: String? = nil) async {
-        let store = WKWebsiteDataStore.default().httpCookieStore
-        let cookies: [HTTPCookie] = await withCheckedContinuation { continuation in
-            store.getAllCookies { continuation.resume(returning: $0) }
-        }
-        for cookie in cookies where fragment == nil || cookie.domain.contains(fragment!) {
+        for cookie in await webViewCookies() where fragment == nil || cookie.domain.contains(fragment!) {
             HTTPCookieStorage.shared.setCookie(cookie)
         }
     }
 
-    /// Removes cookies for a site from both stores (used for logging out).
+    /// Copies the cookies of `domains` and their subdomains (a site's login session).
     @MainActor
-    static func clearCookies(matchingHost fragment: String) async {
-        let store = WKWebsiteDataStore.default().httpCookieStore
-        let cookies: [HTTPCookie] = await withCheckedContinuation { continuation in
-            store.getAllCookies { continuation.resume(returning: $0) }
+    static func copyWebViewCookies(inDomains domains: [String]) async {
+        for cookie in await webViewCookies() where isCookie(cookie, inDomains: domains) {
+            HTTPCookieStorage.shared.setCookie(cookie)
         }
-        for cookie in cookies where cookie.domain.contains(fragment) {
+    }
+
+    /// Removes the cookies of `domains` and their subdomains from both stores (used for logging out).
+    @MainActor
+    static func clearCookies(inDomains domains: [String]) async {
+        let store = WKWebsiteDataStore.default().httpCookieStore
+        for cookie in await webViewCookies() where isCookie(cookie, inDomains: domains) {
             await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
                 store.delete(cookie) { continuation.resume() }
             }
         }
-        for cookie in HTTPCookieStorage.shared.cookies ?? [] where cookie.domain.contains(fragment) {
+        for cookie in HTTPCookieStorage.shared.cookies ?? [] where isCookie(cookie, inDomains: domains) {
             HTTPCookieStorage.shared.deleteCookie(cookie)
+        }
+    }
+
+    /// Whether the cookie is set for one of `domains` or a subdomain: `.x.com` belongs to `x.com`, `netflix.com` does not.
+    static func isCookie(_ cookie: HTTPCookie, inDomains domains: [String]) -> Bool {
+        let host = cookie.domain.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return domains.contains { host == $0 || host.hasSuffix("." + $0) }
+    }
+
+    @MainActor
+    private static func webViewCookies() async -> [HTTPCookie] {
+        let store = WKWebsiteDataStore.default().httpCookieStore
+        return await withCheckedContinuation { continuation in
+            store.getAllCookies { continuation.resume(returning: $0) }
         }
     }
 }

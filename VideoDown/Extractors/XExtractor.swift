@@ -2,11 +2,19 @@ import Foundation
 
 /// Extracts videos from X (Twitter) posts.
 ///
-/// Primary source is the public syndication endpoint that powers embedded tweets.
-/// If it does not return the media (sensitive or restricted posts), the open
-/// fxtwitter API is used as a fallback.
+/// Sources, in order:
+/// 1. The public syndication endpoint that powers embedded posts. Fast and needs no account.
+/// 2. When the user logged in to X (`SiteSession.x`): the post's page on x.com, requested with the
+///    account's cookies. X renders the page on its server and embeds its web app's GraphQL responses,
+///    so the page holds whatever the account can see, including age-restricted posts and posts of
+///    protected accounts it follows.
+/// 3. The open fxtwitter API, which also covers many sensitive posts.
+/// 4. Without a login, the page as a guest: a last resort that also gives X's own reason a post is hidden.
 struct XExtractor: Extractor {
     let platform = SourcePlatform.x
+
+    /// Used for x.com pages, both in the login web view and for the requests that carry its session.
+    static let mobileUserAgent = HTTPClient.mobileUserAgent
 
     private static let hosts: Set<String> = [
         "x.com", "www.x.com", "mobile.x.com",
@@ -29,17 +37,52 @@ struct XExtractor: Extractor {
 
     func extract(_ url: URL, client: HTTPClient) async throws -> [MediaItem] {
         guard let id = Self.statusID(from: url) else { throw ExtractorError.unsupportedURL }
-        let primaryError: Error
-        do {
-            return try await syndication(id: id, sourceURL: url, client: client)
-        } catch {
-            primaryError = error
+        let loggedIn = SiteSession.x.isLoggedIn
+        var errors: [ExtractorError] = []
+
+        /// Runs one source; failures are kept so the most telling one can be reported.
+        func attempt(_ source: () async throws -> [MediaItem]) async -> [MediaItem]? {
+            do {
+                return try await source()
+            } catch let error as ExtractorError {
+                errors.append(error)
+            } catch {
+                errors.append(.upstream(error.localizedDescription))
+            }
+            return nil
         }
-        do {
-            return try await fxTwitter(id: id, sourceURL: url, client: client)
-        } catch {
-            throw primaryError
+
+        if let items = await attempt({ try await syndication(id: id, sourceURL: url, client: client) }) {
+            return items
         }
+        var accountAnswer: ExtractorError?
+        if loggedIn {
+            if let items = await attempt({ try await page(id: id, sourceURL: url, client: client, loggedIn: true) }) {
+                return items
+            }
+            accountAnswer = errors.last
+            // Gone, or no video, for the account itself: no other source can do better.
+            if let accountAnswer, accountAnswer == .notFound || accountAnswer == .noVideo { throw accountAnswer }
+        }
+        if let items = await attempt({ try await fxTwitter(id: id, sourceURL: url, client: client) }) {
+            return items
+        }
+        if !loggedIn, !errors.contains(.noVideo),
+           let items = await attempt({ try await page(id: id, sourceURL: url, client: client, loggedIn: false) }) {
+            return items
+        }
+        throw Self.explanation(for: errors, accountAnswer: accountAnswer)
+    }
+
+    /// The error to report when no source produced the video. `accountAnswer` is what X's page said to the
+    /// logged-in account; it explains more than the guest sources do.
+    static func explanation(for errors: [ExtractorError], accountAnswer: ExtractorError?) -> ExtractorError {
+        // A source that saw the post and found no video settles it; an account would not change that.
+        if errors.contains(where: { $0 == .noVideo || $0 == .probablyNoVideo }) { return .noVideo }
+        if let accountAnswer { return accountAnswer }
+        if errors.contains(.loginRequired) { return .loginRequired }
+        if errors.contains(.notFound) { return .notFound }
+        return errors.first ?? .noVideo
     }
 
     // MARK: - Syndication API
@@ -64,16 +107,23 @@ struct XExtractor: Extractor {
             throw ExtractorError.loginRequired
         }
 
-        let author = json.user.screen_name.string
-        let text = json.text.string ?? ""
         var media = json.mediaDetails.array.filter(Self.isVideo)
         if media.isEmpty {
             media = json.quoted_tweet.mediaDetails.array.filter(Self.isVideo)
         }
-        guard !media.isEmpty else { throw ExtractorError.noVideo }
+        return try Self.items(fromVideos: media, id: id, text: json.text.string ?? "", author: json.user.screen_name.string, sourceURL: sourceURL)
+    }
 
+    private static func isVideo(_ detail: JSON) -> Bool {
+        ["video", "animated_gif"].contains(detail.type.string ?? "")
+    }
+
+    /// One item per video, from X's media entities (`mediaDetails` of the syndication API, `media_entities2`
+    /// of the web app; both have `type`, `video_info.variants`, `original_info` and `media_url_https`).
+    static func items(fromVideos videos: [JSON], id: String, text: String, author: String?, sourceURL: URL) throws -> [MediaItem] {
+        guard !videos.isEmpty else { throw ExtractorError.noVideo }
         let title = Self.title(from: text, author: author)
-        return media.enumerated().compactMap { index, detail -> MediaItem? in
+        let items = videos.enumerated().compactMap { index, detail -> MediaItem? in
             let formats = detail.video_info.variants.array
                 .filter { $0.content_type.string == "video/mp4" }
                 .compactMap { variant -> MediaFormat? in
@@ -87,18 +137,124 @@ struct XExtractor: Extractor {
                 id: "x-\(id)-\(index)",
                 platform: .x,
                 sourceURL: sourceURL,
-                title: media.count > 1 ? "\(title) (\(index + 1))" : title,
+                title: videos.count > 1 ? "\(title) (\(index + 1))" : title,
                 author: author.map { "@\($0)" },
                 thumbnailURL: detail.media_url_https.urlValue,
                 duration: detail.video_info.duration_millis.double.map { $0 / 1000 },
                 formats: formats
             )
         }
+        guard !items.isEmpty else {
+            throw ExtractorError.upstream("X lists a video in this post but no file to download. It may be unavailable or still processing.")
+        }
+        return items
     }
 
-    private static func isVideo(_ detail: JSON) -> Bool {
-        ["video", "animated_gif"].contains(detail.type.string ?? "")
+    // MARK: - x.com page
+
+    /// Reads the post from its page on x.com, with the session cookies when the user logged in to X.
+    private func page(id: String, sourceURL: URL, client: HTTPClient, loggedIn: Bool) async throws -> [MediaItem] {
+        let url = URL(string: "https://x.com/i/status/\(id)")!
+        let headers = [
+            "User-Agent": Self.mobileUserAgent,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        ]
+        let (html, response) = try await client.text(url, headers: headers)
+        return try Self.items(fromPage: html, status: response.statusCode, id: id, sourceURL: sourceURL, loggedIn: loggedIn)
     }
+
+    /// Parses a post page. The server-rendered page carries the web app's GraphQL responses as JavaScript
+    /// string literals (`"{\"data\":{\"tweet_result_by_rest_id\":…}}"`).
+    static func items(fromPage html: String, status: Int, id: String, sourceURL: URL, loggedIn: Bool) throws -> [MediaItem] {
+        let responses = html.javaScriptStringLiterals(beginningWith: #"{\"data\":"#).compactMap { try? JSON(data: Data($0.utf8)) }
+        guard let results = tweetResults(in: responses, id: id) else {
+            switch status {
+            case 404: throw ExtractorError.notFound
+            case 429: throw ExtractorError.rateLimited(SourcePlatform.x.displayName)
+            case 200: throw ExtractorError.parsing("X page data")
+            default: throw ExtractorError.upstream("X returned HTTP \(status).")
+            }
+        }
+        // Posts that were deleted or never existed come back without a result.
+        guard results.result.exists else { throw ExtractorError.notFound }
+        return try items(fromTweetResult: results.result, id: id, sourceURL: sourceURL, loggedIn: loggedIn)
+    }
+
+    /// The post's `TweetResults` object: the page's `TweetResultByRestId` response, or the post inside another
+    /// response such as the conversation (`TweetDetail`).
+    private static func tweetResults(in responses: [JSON], id: String) -> JSON? {
+        for response in responses where response.data.tweet_result_by_rest_id.rest_id.string == id {
+            return response.data.tweet_result_by_rest_id
+        }
+        for response in responses {
+            if let found = response.firstObject(where: { $0.rest_id.string == id && $0.result.exists }) {
+                return found
+            }
+        }
+        return nil
+    }
+
+    static func items(fromTweetResult result: JSON, id: String, sourceURL: URL, loggedIn: Bool) throws -> [MediaItem] {
+        switch result.__typename.string {
+        case "TweetTombstone":
+            throw refusal(notice: result.tombstone.text.text.string, loggedIn: loggedIn)
+        case "TweetUnavailable":
+            throw refusal(reason: result.unavailable_reason.string ?? result.reason.string, loggedIn: loggedIn)
+        default:
+            break
+        }
+        let tweet = unwrapped(result)
+        var videos = videoEntities(of: tweet)
+        if videos.isEmpty {
+            videos = videoEntities(of: unwrapped(tweet.quoted_tweet_results.result))
+        }
+        let user = tweet.core.user_results.result
+        let author = user.core.screen_name.string ?? user.legacy.screen_name.string
+        let text = tweet.note_tweet.note_tweet_results.result.text.string ?? tweet.details.full_text.string ?? tweet.legacy.full_text.string ?? ""
+        return try items(fromVideos: videos, id: id, text: text, author: author, sourceURL: sourceURL)
+    }
+
+    /// Posts with limited visibility come wrapped as `TweetWithVisibilityResults { tweet }`.
+    private static func unwrapped(_ result: JSON) -> JSON {
+        result.__typename.string == "TweetWithVisibilityResults" ? result.tweet : result
+    }
+
+    private static func videoEntities(of tweet: JSON) -> [JSON] {
+        let lists = [tweet.media_entities2.array, tweet.media_entities.array, tweet.legacy.extended_entities.media.array]
+        return (lists.first { !$0.isEmpty } ?? []).filter(isVideo)
+    }
+
+    /// What X's notice in place of a post ("Age-restricted adult content…", "…limits who can view their Posts")
+    /// means for the user.
+    static func refusal(notice: String?, loggedIn: Bool) -> ExtractorError {
+        let text = (notice ?? "")
+            .replacingOccurrences(of: #"\s*Learn more\s*$"#, with: "", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let lowered = text.lowercased()
+        if ["deleted", "doesn’t exist", "doesn't exist", "does not exist", "no longer exists"].contains(where: lowered.contains) {
+            return .notFound
+        }
+        guard loggedIn else {
+            // Guests do not see age-restricted posts or posts of accounts that limit who can see them.
+            return lowered.contains("suspended") ? .upstream("X: \(text)") : .loginRequired
+        }
+        if lowered.contains("log in") || lowered.contains("sign in") { return .upstream(expiredLoginMessage) }
+        return .upstream(text.isEmpty ? "X does not show this post to your account." : "X: \(text)")
+    }
+
+    /// The same for `TweetUnavailable` results, which give a reason code instead of a notice.
+    static func refusal(reason: String?, loggedIn: Bool) -> ExtractorError {
+        let reason = reason ?? ""
+        if reason == "Suspended" { return .upstream("X: The account that posted this is suspended.") }
+        guard loggedIn else { return .loginRequired }
+        if reason.hasSuffix("LoggedOut") { return .upstream(expiredLoginMessage) }
+        if reason == "Protected" { return .upstream("X: This account's posts are protected. Your X account has to follow it to see them.") }
+        return .upstream("X does not show this post to your account" + (reason.isEmpty ? "." : " (\(reason))."))
+    }
+
+    /// X answered a request that carried the session as if nobody were logged in. It also deletes the
+    /// rejected `auth_token` cookie in that response, so the app shows X as logged out afterwards.
+    static let expiredLoginMessage = "Your X login has expired, so X showed this post as it does to logged-out visitors. Log in to X again."
 
     // MARK: - fxtwitter fallback
 
@@ -106,7 +262,11 @@ struct XExtractor: Extractor {
         let url = URL(string: "https://api.fxtwitter.com/status/\(id)")!
         let (json, response) = try await client.json(url, headers: ["Accept": "application/json"])
         guard response.statusCode == 200 else {
-            throw response.statusCode == 404 ? ExtractorError.notFound : ExtractorError.upstream("fxtwitter returned HTTP \(response.statusCode).")
+            switch response.statusCode {
+            case 404: throw ExtractorError.notFound
+            case 401: throw ExtractorError.loginRequired // PRIVATE_TWEET: the account is protected
+            default: throw ExtractorError.upstream("fxtwitter returned HTTP \(response.statusCode).")
+            }
         }
         let tweet = json.tweet
         let videos = tweet.media.videos.array

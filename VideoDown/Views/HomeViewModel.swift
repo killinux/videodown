@@ -10,6 +10,8 @@ final class HomeViewModel {
     var isExtracting = false
     var items: [MediaItem] = []
     var errorMessage: String?
+    /// The site to offer a login for after a failure, when an account could get past it.
+    private(set) var loginSuggestion: SourcePlatform?
     /// Selected format id per item id.
     var selectedFormats: [String: String] = [:]
     /// The download each result card started during the current extraction (item id → job id).
@@ -31,6 +33,7 @@ final class HomeViewModel {
         guard !text.isEmpty, !isExtracting else { return }
         isExtracting = true
         errorMessage = nil
+        loginSuggestion = nil
         items = []
         jobIDs = [:]
         selectedFormats = [:]
@@ -48,6 +51,21 @@ final class HomeViewModel {
             }
         } catch {
             errorMessage = error.localizedDescription
+            loginSuggestion = Self.loginSuggestion(after: error, link: text)
+        }
+    }
+
+    /// The site of the link, if the app can log in to it and an account might change the outcome.
+    /// A missing post or one without a video stays that way however the user is logged in.
+    static func loginSuggestion(after error: Error, link: String) -> SourcePlatform? {
+        guard let error = error as? ExtractorError,
+              let platform = ExtractorRegistry.shared.platform(for: link),
+              SiteSession.session(for: platform) != nil else { return nil }
+        switch error {
+        case .unsupportedURL, .unsupportedPage, .noVideoInPost, .notFound, .noVideo, .probablyNoVideo, .liveNotSupported, .externalVideo:
+            return nil
+        case .loginRequired, .botCheck, .rateLimited, .verificationRequired, .parsing, .upstream:
+            return platform
         }
     }
 
@@ -67,6 +85,7 @@ final class HomeViewModel {
         urlText = ""
         items = []
         errorMessage = nil
+        loginSuggestion = nil
         jobIDs = [:]
     }
 }

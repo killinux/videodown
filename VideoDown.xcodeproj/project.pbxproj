@@ -10,9 +10,9 @@
 		0694655EE7F2350744FC0245 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF132647621269B25989C6CC /* HistoryStore.swift */; };
 		0A3A4AFA6F80798A63628D7E /* instagram-embed.html in Resources */ = {isa = PBXBuildFile; fileRef = D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */; };
 		0F43CCEAF43A6E2671D1925C /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754F538A43134839C0EF8DF0 /* MediaItem.swift */; };
+		142C8A6B42FF57AA3B661558 /* SiteLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C8F3611AC95773974EEB9F6 /* SiteLoginView.swift */; };
 		184BA93B3B10EC851DFA1AB9 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0328B935EA77A976055741 /* HomeViewModel.swift */; };
 		261F19F8206932EA56FD8819 /* SourcePlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B09675D7E25AC7CEE420291 /* SourcePlatform.swift */; };
-		28B661646460C845A3AB5D4A /* InstagramLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */; };
 		2FC6C8AC63983BCBC1A23CC9 /* ExtractorRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D61A282928738FA03DAD16CF /* ExtractorRegistry.swift */; };
 		33146D9D1560174E662941BA /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15332007B8173587DA1B6B8D /* FlowLayout.swift */; };
 		378EBD8C047768EF255C52E5 /* URLParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA609D6680247AF7F62B2E5 /* URLParsingTests.swift */; };
@@ -25,16 +25,20 @@
 		4E12AD9BCFFE60AB35A01196 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B6BA32F2599B004EC5BAC9 /* JSON.swift */; };
 		4F14F11F6A6FB421F1449DE6 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C666121BC532C024C54899AB /* HomeViewModelTests.swift */; };
 		558082825D5EB6E60A37406F /* WebViewPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBC4E2562EBA8375DF73FC0 /* WebViewPathTests.swift */; };
+		558A528F5E7783D33B2E76B3 /* SiteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C93525819DCE908284CEFEE /* SiteSession.swift */; };
 		559DD428A69359E5758B62DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3596F197FF8FF5079E9CF904 /* Assets.xcassets */; };
 		55A3A3038577F43D3ED99B2D /* Extractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 895D6DBCDC59D9A502C4F032 /* Extractor.swift */; };
 		57081D12D19A3EBC99B42F00 /* LiveExtractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE99321EDA02D36123DC0F2 /* LiveExtractionTests.swift */; };
 		58E0B0D7DEFFE0A85D9305D0 /* TumblrExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709CF7878BC4A2DA50E8DB30 /* TumblrExtractor.swift */; };
 		5A1F951BE01A099B7615C399 /* PlayerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */; };
+		5B5DB2AEE9F7F8061170FC1C /* XPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4453F2F613FFDE7FEC425B73 /* XPageTests.swift */; };
 		65C39BB1D3800565B0EDB682 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C096B6A7EBF6EA59763779 /* ShareViewController.swift */; };
 		7ADED3714E949480BBC0980C /* ThumbnailGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */; };
 		7B98DFD69B56F7632371B7A3 /* FileDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D95C782DC0711802BFF4779 /* FileDownloader.swift */; };
 		8C5F5910D855FDBE387BF8DB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F479E9A644B3318B0E7BE2 /* RootView.swift */; };
 		8F8353F08A074CF03E725732 /* DouyinExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEADABE871E62B98A94E5726 /* DouyinExtractor.swift */; };
+		9A0AAEF27ED0206DCAE4C109 /* x-status-age-restricted.html in Resources */ = {isa = PBXBuildFile; fileRef = 13058833A5A5DE9D295F8B06 /* x-status-age-restricted.html */; };
+		9C23ABC3AA883452A3DAF08D /* x-status-video.html in Resources */ = {isa = PBXBuildFile; fileRef = A27D51A9A175CC2F8DC56E68 /* x-status-video.html */; };
 		9E13ECC4875656502EC63B46 /* VideoDownApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E927443C016754A89819BD3 /* VideoDownApp.swift */; };
 		9EE9C5CB8699FA79CF44044C /* TikTokExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0C81581C81F692F9BAD739 /* TikTokExtractor.swift */; };
 		ABB6FA27C156272AA3F6F3F1 /* SharedLinkQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */; };
@@ -51,6 +55,7 @@
 		F63F461AB288A9B47C023331 /* WebViewFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18A13AD283CF3019659E8BC6 /* WebViewFetcher.swift */; };
 		F8F2C806EE213DD08C8F7CF2 /* DownloadFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E861E79A3A522FF6ED895768 /* DownloadFlowUITests.swift */; };
 		F9C4C5111A87F44B5896C566 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546E9D4593B0A98AB46160A0 /* HomeView.swift */; };
+		FADAFB5BD1D060FB5F8CD7D7 /* x-status-missing.html in Resources */ = {isa = PBXBuildFile; fileRef = DB8EAE439000FC2A07847D98 /* x-status-missing.html */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,6 +97,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		13058833A5A5DE9D295F8B06 /* x-status-age-restricted.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "x-status-age-restricted.html"; sourceTree = "<group>"; };
 		13872169BCC98B59C8FB4B99 /* MediaCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCardView.swift; sourceTree = "<group>"; };
 		15332007B8173587DA1B6B8D /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		18A13AD283CF3019659E8BC6 /* WebViewFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewFetcher.swift; sourceTree = "<group>"; };
@@ -100,11 +106,12 @@
 		33649420F743A05C77DB04FF /* VideoDown.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VideoDown.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3596F197FF8FF5079E9CF904 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedLinkQueue.swift; sourceTree = "<group>"; };
+		3C93525819DCE908284CEFEE /* SiteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteSession.swift; sourceTree = "<group>"; };
 		4249E31F6616A56664FDE872 /* VideoMuxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoMuxer.swift; sourceTree = "<group>"; };
+		4453F2F613FFDE7FEC425B73 /* XPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XPageTests.swift; sourceTree = "<group>"; };
 		495F8D9DF4154BB8D550B83B /* VideoDownUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VideoDownUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4F75CCA6E9CE1BA68B1DDF0C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4FDD11BFBED57F88A0D913B3 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
-		4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramLoginView.swift; sourceTree = "<group>"; };
 		546E9D4593B0A98AB46160A0 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		58255E1FFCA4D8EE65100DBF /* InstagramExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramExtractor.swift; sourceTree = "<group>"; };
 		61CEB8C8F708512E2520E1D0 /* YouTubeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeExtractor.swift; sourceTree = "<group>"; };
@@ -115,12 +122,14 @@
 		6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailGenerator.swift; sourceTree = "<group>"; };
 		709CF7878BC4A2DA50E8DB30 /* TumblrExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TumblrExtractor.swift; sourceTree = "<group>"; };
 		754F538A43134839C0EF8DF0 /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
+		7C8F3611AC95773974EEB9F6 /* SiteLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteLoginView.swift; sourceTree = "<group>"; };
 		895D6DBCDC59D9A502C4F032 /* Extractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extractor.swift; sourceTree = "<group>"; };
 		8B09675D7E25AC7CEE420291 /* SourcePlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourcePlatform.swift; sourceTree = "<group>"; };
 		8D95C782DC0711802BFF4779 /* FileDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDownloader.swift; sourceTree = "<group>"; };
 		92C096B6A7EBF6EA59763779 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		95E97F0B3622C63FFD3B5F67 /* VideoDownShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VideoDownShare.entitlements; sourceTree = "<group>"; };
 		9E927443C016754A89819BD3 /* VideoDownApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDownApp.swift; sourceTree = "<group>"; };
+		A27D51A9A175CC2F8DC56E68 /* x-status-video.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "x-status-video.html"; sourceTree = "<group>"; };
 		A7DC3F3A07DFC4F8C5D7CD6E /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
 		A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerSheet.swift; sourceTree = "<group>"; };
 		B6B6BA32F2599B004EC5BAC9 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
@@ -133,6 +142,7 @@
 		D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "instagram-embed.html"; sourceTree = "<group>"; };
 		D61A282928738FA03DAD16CF /* ExtractorRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractorRegistry.swift; sourceTree = "<group>"; };
 		DB0328B935EA77A976055741 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		DB8EAE439000FC2A07847D98 /* x-status-missing.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "x-status-missing.html"; sourceTree = "<group>"; };
 		DD73565088E47E2DE9643429 /* String+Parsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Parsing.swift"; sourceTree = "<group>"; };
 		E0AD6F266D3D3CCD0090349C /* VideoDown.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VideoDown.entitlements; sourceTree = "<group>"; };
 		E4F97BA55629C90233D413A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -182,6 +192,9 @@
 			isa = PBXGroup;
 			children = (
 				D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */,
+				13058833A5A5DE9D295F8B06 /* x-status-age-restricted.html */,
+				DB8EAE439000FC2A07847D98 /* x-status-missing.html */,
+				A27D51A9A175CC2F8DC56E68 /* x-status-video.html */,
 			);
 			path = Fixtures;
 			sourceTree = "<group>";
@@ -216,11 +229,11 @@
 				15332007B8173587DA1B6B8D /* FlowLayout.swift */,
 				546E9D4593B0A98AB46160A0 /* HomeView.swift */,
 				DB0328B935EA77A976055741 /* HomeViewModel.swift */,
-				4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */,
 				C27E7E97FD3F9C79DBDA67A4 /* LibraryView.swift */,
 				13872169BCC98B59C8FB4B99 /* MediaCardView.swift */,
 				F7EFFF980754FC5867B8CDDC /* PlatformBadge.swift */,
 				A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */,
+				7C8F3611AC95773974EEB9F6 /* SiteLoginView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -232,6 +245,7 @@
 				8D95C782DC0711802BFF4779 /* FileDownloader.swift */,
 				EF132647621269B25989C6CC /* HistoryStore.swift */,
 				6C31716564FF6DB8CF61BE25 /* PhotoLibrarySaver.swift */,
+				3C93525819DCE908284CEFEE /* SiteSession.swift */,
 				6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */,
 				4249E31F6616A56664FDE872 /* VideoMuxer.swift */,
 			);
@@ -290,6 +304,7 @@
 				CCE99321EDA02D36123DC0F2 /* LiveExtractionTests.swift */,
 				FCA609D6680247AF7F62B2E5 /* URLParsingTests.swift */,
 				1FBC4E2562EBA8375DF73FC0 /* WebViewPathTests.swift */,
+				4453F2F613FFDE7FEC425B73 /* XPageTests.swift */,
 				63BC66C5C6D0ED1F2C47C199 /* Fixtures */,
 			);
 			path = VideoDownTests;
@@ -446,6 +461,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				0A3A4AFA6F80798A63628D7E /* instagram-embed.html in Resources */,
+				9A0AAEF27ED0206DCAE4C109 /* x-status-age-restricted.html in Resources */,
+				FADAFB5BD1D060FB5F8CD7D7 /* x-status-missing.html in Resources */,
+				9C23ABC3AA883452A3DAF08D /* x-status-video.html in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -477,6 +495,7 @@
 				57081D12D19A3EBC99B42F00 /* LiveExtractionTests.swift in Sources */,
 				378EBD8C047768EF255C52E5 /* URLParsingTests.swift in Sources */,
 				558082825D5EB6E60A37406F /* WebViewPathTests.swift in Sources */,
+				5B5DB2AEE9F7F8061170FC1C /* XPageTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -505,7 +524,6 @@
 				F9C4C5111A87F44B5896C566 /* HomeView.swift in Sources */,
 				184BA93B3B10EC851DFA1AB9 /* HomeViewModel.swift in Sources */,
 				DC68F884A0BD2889C2B75DA0 /* InstagramExtractor.swift in Sources */,
-				28B661646460C845A3AB5D4A /* InstagramLoginView.swift in Sources */,
 				4E12AD9BCFFE60AB35A01196 /* JSON.swift in Sources */,
 				3C43390FC17069A701A174D0 /* LibraryView.swift in Sources */,
 				450FD1F8437828C4CAC34082 /* MediaCardView.swift in Sources */,
@@ -516,6 +534,8 @@
 				5A1F951BE01A099B7615C399 /* PlayerSheet.swift in Sources */,
 				8C5F5910D855FDBE387BF8DB /* RootView.swift in Sources */,
 				D8152C7DCFC3B92FDCBA827D /* SharedLinkQueue.swift in Sources */,
+				142C8A6B42FF57AA3B661558 /* SiteLoginView.swift in Sources */,
+				558A528F5E7783D33B2E76B3 /* SiteSession.swift in Sources */,
 				261F19F8206932EA56FD8819 /* SourcePlatform.swift in Sources */,
 				49444988209D3F6CDA35AF32 /* String+Parsing.swift in Sources */,
 				7ADED3714E949480BBC0980C /* ThumbnailGenerator.swift in Sources */,
@@ -554,6 +574,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -570,6 +591,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -674,6 +696,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -768,6 +791,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

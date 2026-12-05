@@ -41,4 +41,26 @@ final class HomeViewModelTests: XCTestCase {
         XCTAssertNotNil(model.errorMessage)
         XCTAssertTrue(model.items.isEmpty)
     }
+
+    func testLoginIsOfferedWhenAnAccountCouldHelp() async {
+        let model = HomeViewModel(extractor: { _ in throw ExtractorError.loginRequired })
+        model.urlText = "https://x.com/someone/status/1575199173472927762"
+        await model.extract()
+        XCTAssertEqual(model.loginSuggestion, .x)
+        model.clear()
+        XCTAssertNil(model.loginSuggestion)
+
+        let missing = HomeViewModel(extractor: { _ in throw ExtractorError.notFound })
+        missing.urlText = "https://x.com/someone/status/1"
+        await missing.extract()
+        XCTAssertNil(missing.loginSuggestion, "logging in does not bring back a deleted post")
+
+        let youTube = HomeViewModel(extractor: { _ in throw ExtractorError.loginRequired })
+        youTube.urlText = "https://youtu.be/aaaaaaaaaaa"
+        await youTube.extract()
+        XCTAssertNil(youTube.loginSuggestion, "the app has no YouTube login")
+
+        XCTAssertEqual(HomeViewModel.loginSuggestion(after: ExtractorError.rateLimited("Instagram"), link: "https://www.instagram.com/p/aye83DjauH/"), .instagram)
+        XCTAssertNil(HomeViewModel.loginSuggestion(after: URLError(.timedOut), link: "https://x.com/someone/status/1"), "network trouble is not about the account")
+    }
 }

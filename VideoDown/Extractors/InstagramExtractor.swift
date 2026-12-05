@@ -1,21 +1,9 @@
 import Foundation
 
-/// Instagram login state. Guest endpoints are rate-limited per IP address; with a logged-in
-/// session the limits apply per account and private posts the account can see also work.
-enum InstagramSession {
-    static let homeURL = URL(string: "https://www.instagram.com/")!
-
-    static var isLoggedIn: Bool {
-        HTTPCookieStorage.shared.cookies(for: homeURL)?.contains { $0.name == "sessionid" && !$0.value.isEmpty } ?? false
-    }
-
-    @MainActor
-    static func logOut() async {
-        await CookieSync.clearCookies(matchingHost: "instagram.com")
-    }
-}
-
 /// Extracts videos from Instagram posts and reels.
+///
+/// Guest endpoints are rate-limited per IP address; with a logged-in session (`SiteSession.instagram`)
+/// the limits apply per account and private posts the account can see also work.
 ///
 /// Strategies, in order:
 /// 1. With a logged-in session: the web app's `api/v1/media/{id}/info/` endpoint (all renditions, private posts).
@@ -25,7 +13,7 @@ enum InstagramSession {
 struct InstagramExtractor: Extractor {
     let platform = SourcePlatform.instagram
 
-    static let mobileUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
+    static let mobileUserAgent = HTTPClient.mobileUserAgent
 
     private static let hosts: Set<String> = ["instagram.com", "www.instagram.com", "m.instagram.com", "instagr.am", "www.instagr.am"]
     private static let appID = "936619743392459"
@@ -81,7 +69,7 @@ struct InstagramExtractor: Extractor {
             return nil
         }
 
-        if InstagramSession.isLoggedIn,
+        if SiteSession.instagram.isLoggedIn,
            let items = try await attempt({ try await mediaInfo(code: code, sourceURL: url, client: client) }) {
             return items
         }

@@ -6,8 +6,11 @@ struct HomeView: View {
     @State private var model = HomeViewModel()
     @AppStorage("saveToPhotos") private var saveToPhotos = true
     @FocusState private var urlFieldFocused: Bool
-    @State private var showInstagramLogin = false
-    @State private var instagramLoggedIn = InstagramSession.isLoggedIn
+    /// The site whose login sheet is showing.
+    @State private var loginSite: SiteSession?
+    /// Fetch the link again once the login sheet closes (it was opened from an error).
+    @State private var retryAfterLogin = false
+    @State private var loggedInPlatforms = SiteSession.loggedInPlatforms()
 
     var body: some View {
         NavigationStack {
@@ -66,33 +69,54 @@ struct HomeView: View {
                             Label("Also save to Photos", systemImage: "photo.on.rectangle")
                         }
                         Divider()
-                        if instagramLoggedIn {
-                            Button(role: .destructive) {
-                                Task {
-                                    await InstagramSession.logOut()
-                                    instagramLoggedIn = InstagramSession.isLoggedIn
+                        ForEach(SiteSession.all) { site in
+                            if loggedInPlatforms.contains(site.platform) {
+                                Button(role: .destructive) {
+                                    Task {
+                                        await site.logOut()
+                                        loggedInPlatforms = SiteSession.loggedInPlatforms()
+                                    }
+                                } label: {
+                                    Label("Log out of \(site.platform.displayName)", systemImage: "person.crop.circle.badge.xmark")
                                 }
-                            } label: {
-                                Label("Log out of Instagram", systemImage: "person.crop.circle.badge.xmark")
-                            }
-                        } else {
-                            Button {
-                                showInstagramLogin = true
-                            } label: {
-                                Label("Log in to Instagram…", systemImage: "person.crop.circle.badge.plus")
+                            } else {
+                                Button {
+                                    showLogin(for: site, retry: false)
+                                } label: {
+                                    Label("Log in to \(site.platform.displayName)…", systemImage: "person.crop.circle.badge.plus")
+                                }
                             }
                         }
                     } label: {
                         Image(systemName: "gearshape")
                     }
+                    .accessibilityIdentifier("settingsMenu")
                 }
             }
-            .sheet(isPresented: $showInstagramLogin) {
-                InstagramLoginView { instagramLoggedIn = InstagramSession.isLoggedIn }
+            .sheet(item: $loginSite) { site in
+                SiteLoginView(site: site) { loginFinished(on: site) }
             }
             .onAppear(perform: consumePendingLink)
             .onChange(of: router.pendingLink) { _, _ in consumePendingLink() }
+            // A site can end the session in any response (X deletes a login it no longer accepts).
+            .onChange(of: model.isExtracting) { _, extracting in
+                if !extracting { loggedInPlatforms = SiteSession.loggedInPlatforms() }
+            }
         }
+    }
+
+    private func showLogin(for site: SiteSession, retry: Bool) {
+        retryAfterLogin = retry
+        loginSite = site
+    }
+
+    /// A login started from an error fetches the same link again right away.
+    private func loginFinished(on site: SiteSession) {
+        loggedInPlatforms = SiteSession.loggedInPlatforms()
+        if retryAfterLogin, loggedInPlatforms.contains(site.platform) {
+            startExtraction()
+        }
+        retryAfterLogin = false
     }
 
     /// Links handed over by the Share Extension or the URL scheme start extraction immediately.
@@ -199,15 +223,16 @@ struct HomeView: View {
                 Text(message)
                     .font(.subheadline)
             }
-            if message.contains("Instagram"), !instagramLoggedIn {
+            if let platform = model.loginSuggestion, !loggedInPlatforms.contains(platform), let site = SiteSession.session(for: platform) {
                 Button {
-                    showInstagramLogin = true
+                    showLogin(for: site, retry: true)
                 } label: {
-                    Label("Log in to Instagram", systemImage: "person.crop.circle.badge.plus")
+                    Label("Log in to \(platform.displayName)", systemImage: "person.crop.circle.badge.plus")
                         .font(.subheadline.weight(.semibold))
                 }
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
+                .accessibilityIdentifier("loginButton")
             }
         }
         .padding()
