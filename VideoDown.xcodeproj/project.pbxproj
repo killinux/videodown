@@ -1,0 +1,869 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0694655EE7F2350744FC0245 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF132647621269B25989C6CC /* HistoryStore.swift */; };
+		0A3A4AFA6F80798A63628D7E /* instagram-embed.html in Resources */ = {isa = PBXBuildFile; fileRef = D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */; };
+		0F43CCEAF43A6E2671D1925C /* MediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754F538A43134839C0EF8DF0 /* MediaItem.swift */; };
+		184BA93B3B10EC851DFA1AB9 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0328B935EA77A976055741 /* HomeViewModel.swift */; };
+		261F19F8206932EA56FD8819 /* SourcePlatform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B09675D7E25AC7CEE420291 /* SourcePlatform.swift */; };
+		28B661646460C845A3AB5D4A /* InstagramLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */; };
+		2FC6C8AC63983BCBC1A23CC9 /* ExtractorRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D61A282928738FA03DAD16CF /* ExtractorRegistry.swift */; };
+		33146D9D1560174E662941BA /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15332007B8173587DA1B6B8D /* FlowLayout.swift */; };
+		378EBD8C047768EF255C52E5 /* URLParsingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA609D6680247AF7F62B2E5 /* URLParsingTests.swift */; };
+		3BD9DDDE38AEF45D431BC630 /* AppRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC88461ACEF8A334EC8AD28B /* AppRouterTests.swift */; };
+		3C43390FC17069A701A174D0 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27E7E97FD3F9C79DBDA67A4 /* LibraryView.swift */; };
+		402F498226A5D4FF15255A05 /* XExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B798F22AE5B81403402B1F /* XExtractor.swift */; };
+		450FD1F8437828C4CAC34082 /* MediaCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13872169BCC98B59C8FB4B99 /* MediaCardView.swift */; };
+		49444988209D3F6CDA35AF32 /* String+Parsing.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD73565088E47E2DE9643429 /* String+Parsing.swift */; };
+		4D0FFDE3D51B59565E21A6BD /* PhotoLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C31716564FF6DB8CF61BE25 /* PhotoLibrarySaver.swift */; };
+		4E12AD9BCFFE60AB35A01196 /* JSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B6BA32F2599B004EC5BAC9 /* JSON.swift */; };
+		4F14F11F6A6FB421F1449DE6 /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C666121BC532C024C54899AB /* HomeViewModelTests.swift */; };
+		558082825D5EB6E60A37406F /* WebViewPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FBC4E2562EBA8375DF73FC0 /* WebViewPathTests.swift */; };
+		559DD428A69359E5758B62DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3596F197FF8FF5079E9CF904 /* Assets.xcassets */; };
+		55A3A3038577F43D3ED99B2D /* Extractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 895D6DBCDC59D9A502C4F032 /* Extractor.swift */; };
+		57081D12D19A3EBC99B42F00 /* LiveExtractionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCE99321EDA02D36123DC0F2 /* LiveExtractionTests.swift */; };
+		58E0B0D7DEFFE0A85D9305D0 /* TumblrExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709CF7878BC4A2DA50E8DB30 /* TumblrExtractor.swift */; };
+		5A1F951BE01A099B7615C399 /* PlayerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */; };
+		65C39BB1D3800565B0EDB682 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C096B6A7EBF6EA59763779 /* ShareViewController.swift */; };
+		7ADED3714E949480BBC0980C /* ThumbnailGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */; };
+		7B98DFD69B56F7632371B7A3 /* FileDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D95C782DC0711802BFF4779 /* FileDownloader.swift */; };
+		8C5F5910D855FDBE387BF8DB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F479E9A644B3318B0E7BE2 /* RootView.swift */; };
+		8F8353F08A074CF03E725732 /* DouyinExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEADABE871E62B98A94E5726 /* DouyinExtractor.swift */; };
+		9E13ECC4875656502EC63B46 /* VideoDownApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E927443C016754A89819BD3 /* VideoDownApp.swift */; };
+		9EE9C5CB8699FA79CF44044C /* TikTokExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0C81581C81F692F9BAD739 /* TikTokExtractor.swift */; };
+		ABB6FA27C156272AA3F6F3F1 /* SharedLinkQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */; };
+		AC2C68E0B31082FA7A763572 /* DownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7DC3F3A07DFC4F8C5D7CD6E /* DownloadManager.swift */; };
+		B397E39FA249BE54D0F13D5E /* VideoDownShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 67CA1F97EDC4D386D91D9F61 /* VideoDownShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CB346E21B79CCF0CFC7CF368 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDD11BFBED57F88A0D913B3 /* AppRouter.swift */; };
+		D2F24D5B6E879006FEBA7109 /* PlatformBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7EFFF980754FC5867B8CDDC /* PlatformBadge.swift */; };
+		D8152C7DCFC3B92FDCBA827D /* SharedLinkQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */; };
+		DA869C24EDE942255389100B /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5561FB642FF43BF09F7E8F3 /* HTTPClient.swift */; };
+		DC68F884A0BD2889C2B75DA0 /* InstagramExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58255E1FFCA4D8EE65100DBF /* InstagramExtractor.swift */; };
+		DFC8FBA6EC7C42D353E66C76 /* VideoMuxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4249E31F6616A56664FDE872 /* VideoMuxer.swift */; };
+		E3968A97022FF50005C6E35C /* YouTubeExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61CEB8C8F708512E2520E1D0 /* YouTubeExtractor.swift */; };
+		E66108B6ECE43EE6C79CD7E7 /* MediaFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69602DBDBCA309FB44A6C9BC /* MediaFormat.swift */; };
+		F63F461AB288A9B47C023331 /* WebViewFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18A13AD283CF3019659E8BC6 /* WebViewFetcher.swift */; };
+		F8F2C806EE213DD08C8F7CF2 /* DownloadFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E861E79A3A522FF6ED895768 /* DownloadFlowUITests.swift */; };
+		F9C4C5111A87F44B5896C566 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546E9D4593B0A98AB46160A0 /* HomeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		24B901A341003B9DF35A4E00 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97533A75ACFE2DCD0CE09999 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC37CF6415CEDDF682F66B6A;
+			remoteInfo = VideoDown;
+		};
+		C41B2505318B8A026B8E3A60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97533A75ACFE2DCD0CE09999 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 557A1FE66451E5F0A43C7711;
+			remoteInfo = VideoDownShare;
+		};
+		E5A4C910FB911AACE09A5F92 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97533A75ACFE2DCD0CE09999 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EC37CF6415CEDDF682F66B6A;
+			remoteInfo = VideoDown;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2A1A5210B1233B4B394A5C57 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B397E39FA249BE54D0F13D5E /* VideoDownShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		13872169BCC98B59C8FB4B99 /* MediaCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCardView.swift; sourceTree = "<group>"; };
+		15332007B8173587DA1B6B8D /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
+		18A13AD283CF3019659E8BC6 /* WebViewFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewFetcher.swift; sourceTree = "<group>"; };
+		1E5895C205AC8E8B3E419EDA /* VideoDownTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VideoDownTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1FBC4E2562EBA8375DF73FC0 /* WebViewPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewPathTests.swift; sourceTree = "<group>"; };
+		33649420F743A05C77DB04FF /* VideoDown.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = VideoDown.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3596F197FF8FF5079E9CF904 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedLinkQueue.swift; sourceTree = "<group>"; };
+		4249E31F6616A56664FDE872 /* VideoMuxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoMuxer.swift; sourceTree = "<group>"; };
+		495F8D9DF4154BB8D550B83B /* VideoDownUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = VideoDownUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4F75CCA6E9CE1BA68B1DDF0C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4FDD11BFBED57F88A0D913B3 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramLoginView.swift; sourceTree = "<group>"; };
+		546E9D4593B0A98AB46160A0 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		58255E1FFCA4D8EE65100DBF /* InstagramExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstagramExtractor.swift; sourceTree = "<group>"; };
+		61CEB8C8F708512E2520E1D0 /* YouTubeExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeExtractor.swift; sourceTree = "<group>"; };
+		63B798F22AE5B81403402B1F /* XExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XExtractor.swift; sourceTree = "<group>"; };
+		67CA1F97EDC4D386D91D9F61 /* VideoDownShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = VideoDownShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		69602DBDBCA309FB44A6C9BC /* MediaFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFormat.swift; sourceTree = "<group>"; };
+		6C31716564FF6DB8CF61BE25 /* PhotoLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoLibrarySaver.swift; sourceTree = "<group>"; };
+		6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailGenerator.swift; sourceTree = "<group>"; };
+		709CF7878BC4A2DA50E8DB30 /* TumblrExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TumblrExtractor.swift; sourceTree = "<group>"; };
+		754F538A43134839C0EF8DF0 /* MediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaItem.swift; sourceTree = "<group>"; };
+		895D6DBCDC59D9A502C4F032 /* Extractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extractor.swift; sourceTree = "<group>"; };
+		8B09675D7E25AC7CEE420291 /* SourcePlatform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SourcePlatform.swift; sourceTree = "<group>"; };
+		8D95C782DC0711802BFF4779 /* FileDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDownloader.swift; sourceTree = "<group>"; };
+		92C096B6A7EBF6EA59763779 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		95E97F0B3622C63FFD3B5F67 /* VideoDownShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VideoDownShare.entitlements; sourceTree = "<group>"; };
+		9E927443C016754A89819BD3 /* VideoDownApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoDownApp.swift; sourceTree = "<group>"; };
+		A7DC3F3A07DFC4F8C5D7CD6E /* DownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadManager.swift; sourceTree = "<group>"; };
+		A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerSheet.swift; sourceTree = "<group>"; };
+		B6B6BA32F2599B004EC5BAC9 /* JSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSON.swift; sourceTree = "<group>"; };
+		BA0C81581C81F692F9BAD739 /* TikTokExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TikTokExtractor.swift; sourceTree = "<group>"; };
+		BC88461ACEF8A334EC8AD28B /* AppRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouterTests.swift; sourceTree = "<group>"; };
+		C1F479E9A644B3318B0E7BE2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C27E7E97FD3F9C79DBDA67A4 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		C666121BC532C024C54899AB /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
+		CCE99321EDA02D36123DC0F2 /* LiveExtractionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveExtractionTests.swift; sourceTree = "<group>"; };
+		D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "instagram-embed.html"; sourceTree = "<group>"; };
+		D61A282928738FA03DAD16CF /* ExtractorRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtractorRegistry.swift; sourceTree = "<group>"; };
+		DB0328B935EA77A976055741 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		DD73565088E47E2DE9643429 /* String+Parsing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Parsing.swift"; sourceTree = "<group>"; };
+		E0AD6F266D3D3CCD0090349C /* VideoDown.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VideoDown.entitlements; sourceTree = "<group>"; };
+		E4F97BA55629C90233D413A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E5561FB642FF43BF09F7E8F3 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		E861E79A3A522FF6ED895768 /* DownloadFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadFlowUITests.swift; sourceTree = "<group>"; };
+		EF132647621269B25989C6CC /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		F7EFFF980754FC5867B8CDDC /* PlatformBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformBadge.swift; sourceTree = "<group>"; };
+		FCA609D6680247AF7F62B2E5 /* URLParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLParsingTests.swift; sourceTree = "<group>"; };
+		FEADABE871E62B98A94E5726 /* DouyinExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DouyinExtractor.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		017AE1DEB9CADB0334B83302 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				4FDD11BFBED57F88A0D913B3 /* AppRouter.swift */,
+				C1F479E9A644B3318B0E7BE2 /* RootView.swift */,
+				9E927443C016754A89819BD3 /* VideoDownApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		023B7C9E41E42FD09B786597 = {
+			isa = PBXGroup;
+			children = (
+				B6760B86685088AEA077B7DE /* Shared */,
+				DBC1EBC8DDE7C0CDD53BC0C4 /* VideoDown */,
+				ED1A9A318199FB83DD56E3AF /* VideoDownShare */,
+				E621DE9FCF43D8008C44FFC5 /* VideoDownTests */,
+				F63ADF7974C1A40D337B929C /* VideoDownUITests */,
+				15D5564C3CD871E6A9FCF4E0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		15D5564C3CD871E6A9FCF4E0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				33649420F743A05C77DB04FF /* VideoDown.app */,
+				67CA1F97EDC4D386D91D9F61 /* VideoDownShare.appex */,
+				1E5895C205AC8E8B3E419EDA /* VideoDownTests.xctest */,
+				495F8D9DF4154BB8D550B83B /* VideoDownUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		63BC66C5C6D0ED1F2C47C199 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				D2DDE3DEA4FB4228B0030804 /* instagram-embed.html */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		69FD4DC2BEBFC4F1B3FEEF28 /* Extractors */ = {
+			isa = PBXGroup;
+			children = (
+				FEADABE871E62B98A94E5726 /* DouyinExtractor.swift */,
+				895D6DBCDC59D9A502C4F032 /* Extractor.swift */,
+				D61A282928738FA03DAD16CF /* ExtractorRegistry.swift */,
+				58255E1FFCA4D8EE65100DBF /* InstagramExtractor.swift */,
+				BA0C81581C81F692F9BAD739 /* TikTokExtractor.swift */,
+				709CF7878BC4A2DA50E8DB30 /* TumblrExtractor.swift */,
+				63B798F22AE5B81403402B1F /* XExtractor.swift */,
+				61CEB8C8F708512E2520E1D0 /* YouTubeExtractor.swift */,
+			);
+			path = Extractors;
+			sourceTree = "<group>";
+		};
+		78BBD8917F23BAFFA708C4DB /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B6B6BA32F2599B004EC5BAC9 /* JSON.swift */,
+				DD73565088E47E2DE9643429 /* String+Parsing.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		9AC45FA8826632EEEC8E8366 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				15332007B8173587DA1B6B8D /* FlowLayout.swift */,
+				546E9D4593B0A98AB46160A0 /* HomeView.swift */,
+				DB0328B935EA77A976055741 /* HomeViewModel.swift */,
+				4FFC35D0A5934672F193B5DB /* InstagramLoginView.swift */,
+				C27E7E97FD3F9C79DBDA67A4 /* LibraryView.swift */,
+				13872169BCC98B59C8FB4B99 /* MediaCardView.swift */,
+				F7EFFF980754FC5867B8CDDC /* PlatformBadge.swift */,
+				A9CDB3EE86EE237496EE1D9E /* PlayerSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A779628F610AD9B5C9F9E0C2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7DC3F3A07DFC4F8C5D7CD6E /* DownloadManager.swift */,
+				8D95C782DC0711802BFF4779 /* FileDownloader.swift */,
+				EF132647621269B25989C6CC /* HistoryStore.swift */,
+				6C31716564FF6DB8CF61BE25 /* PhotoLibrarySaver.swift */,
+				6ECCB3B089EE11C1D9C6FCEB /* ThumbnailGenerator.swift */,
+				4249E31F6616A56664FDE872 /* VideoMuxer.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B6760B86685088AEA077B7DE /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				39337E58E12F794A5B556EC9 /* SharedLinkQueue.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		B9EFAEEA059D9174F4DA258D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				69602DBDBCA309FB44A6C9BC /* MediaFormat.swift */,
+				754F538A43134839C0EF8DF0 /* MediaItem.swift */,
+				8B09675D7E25AC7CEE420291 /* SourcePlatform.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CB89A0BA4D0308B7838B5BF5 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				E5561FB642FF43BF09F7E8F3 /* HTTPClient.swift */,
+				18A13AD283CF3019659E8BC6 /* WebViewFetcher.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		DBC1EBC8DDE7C0CDD53BC0C4 /* VideoDown */ = {
+			isa = PBXGroup;
+			children = (
+				3596F197FF8FF5079E9CF904 /* Assets.xcassets */,
+				E4F97BA55629C90233D413A6 /* Info.plist */,
+				E0AD6F266D3D3CCD0090349C /* VideoDown.entitlements */,
+				017AE1DEB9CADB0334B83302 /* App */,
+				69FD4DC2BEBFC4F1B3FEEF28 /* Extractors */,
+				B9EFAEEA059D9174F4DA258D /* Models */,
+				CB89A0BA4D0308B7838B5BF5 /* Networking */,
+				A779628F610AD9B5C9F9E0C2 /* Services */,
+				78BBD8917F23BAFFA708C4DB /* Utilities */,
+				9AC45FA8826632EEEC8E8366 /* Views */,
+			);
+			path = VideoDown;
+			sourceTree = "<group>";
+		};
+		E621DE9FCF43D8008C44FFC5 /* VideoDownTests */ = {
+			isa = PBXGroup;
+			children = (
+				BC88461ACEF8A334EC8AD28B /* AppRouterTests.swift */,
+				C666121BC532C024C54899AB /* HomeViewModelTests.swift */,
+				CCE99321EDA02D36123DC0F2 /* LiveExtractionTests.swift */,
+				FCA609D6680247AF7F62B2E5 /* URLParsingTests.swift */,
+				1FBC4E2562EBA8375DF73FC0 /* WebViewPathTests.swift */,
+				63BC66C5C6D0ED1F2C47C199 /* Fixtures */,
+			);
+			path = VideoDownTests;
+			sourceTree = "<group>";
+		};
+		ED1A9A318199FB83DD56E3AF /* VideoDownShare */ = {
+			isa = PBXGroup;
+			children = (
+				4F75CCA6E9CE1BA68B1DDF0C /* Info.plist */,
+				92C096B6A7EBF6EA59763779 /* ShareViewController.swift */,
+				95E97F0B3622C63FFD3B5F67 /* VideoDownShare.entitlements */,
+			);
+			path = VideoDownShare;
+			sourceTree = "<group>";
+		};
+		F63ADF7974C1A40D337B929C /* VideoDownUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E861E79A3A522FF6ED895768 /* DownloadFlowUITests.swift */,
+			);
+			path = VideoDownUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		557A1FE66451E5F0A43C7711 /* VideoDownShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 038B29B3CD3FCF9F775C81E0 /* Build configuration list for PBXNativeTarget "VideoDownShare" */;
+			buildPhases = (
+				950CBB9FD3654B44C16A4298 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VideoDownShare;
+			packageProductDependencies = (
+			);
+			productName = VideoDownShare;
+			productReference = 67CA1F97EDC4D386D91D9F61 /* VideoDownShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		801B6BCABD3ACC9FEF053FFA /* VideoDownTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D0B3EBFCF922DB09E3734D7 /* Build configuration list for PBXNativeTarget "VideoDownTests" */;
+			buildPhases = (
+				19E5328113CCCFF8F8D64426 /* Sources */,
+				A74B905A291A38B1438222FC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				23F6214B6AD94FF863435AA6 /* PBXTargetDependency */,
+			);
+			name = VideoDownTests;
+			packageProductDependencies = (
+			);
+			productName = VideoDownTests;
+			productReference = 1E5895C205AC8E8B3E419EDA /* VideoDownTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A4DC68B6C1F8ABA4884DC9B7 /* VideoDownUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1178D69FECED2BC3D6BF077B /* Build configuration list for PBXNativeTarget "VideoDownUITests" */;
+			buildPhases = (
+				0C3E7B9DFC71569CBAF85646 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FF543399359FFCB3DBE257B5 /* PBXTargetDependency */,
+			);
+			name = VideoDownUITests;
+			packageProductDependencies = (
+			);
+			productName = VideoDownUITests;
+			productReference = 495F8D9DF4154BB8D550B83B /* VideoDownUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		EC37CF6415CEDDF682F66B6A /* VideoDown */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3CC7967C668E20DF7755AC89 /* Build configuration list for PBXNativeTarget "VideoDown" */;
+			buildPhases = (
+				ED87503A90AA430E31D8AC1F /* Sources */,
+				C9FE7092038FE39D52CD4DB2 /* Resources */,
+				2A1A5210B1233B4B394A5C57 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				643FA78C0B2C1891608BF81C /* PBXTargetDependency */,
+			);
+			name = VideoDown;
+			packageProductDependencies = (
+			);
+			productName = VideoDown;
+			productReference = 33649420F743A05C77DB04FF /* VideoDown.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		97533A75ACFE2DCD0CE09999 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					557A1FE66451E5F0A43C7711 = {
+						DevelopmentTeam = L4VM8S6JNH;
+						ProvisioningStyle = Automatic;
+					};
+					801B6BCABD3ACC9FEF053FFA = {
+						DevelopmentTeam = L4VM8S6JNH;
+						ProvisioningStyle = Automatic;
+					};
+					A4DC68B6C1F8ABA4884DC9B7 = {
+						DevelopmentTeam = L4VM8S6JNH;
+						ProvisioningStyle = Automatic;
+						TestTargetID = EC37CF6415CEDDF682F66B6A;
+					};
+					EC37CF6415CEDDF682F66B6A = {
+						DevelopmentTeam = L4VM8S6JNH;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = ADC838BE2DD86EB223A54C43 /* Build configuration list for PBXProject "VideoDown" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 023B7C9E41E42FD09B786597;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 15D5564C3CD871E6A9FCF4E0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EC37CF6415CEDDF682F66B6A /* VideoDown */,
+				557A1FE66451E5F0A43C7711 /* VideoDownShare */,
+				801B6BCABD3ACC9FEF053FFA /* VideoDownTests */,
+				A4DC68B6C1F8ABA4884DC9B7 /* VideoDownUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A74B905A291A38B1438222FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A3A4AFA6F80798A63628D7E /* instagram-embed.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9FE7092038FE39D52CD4DB2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				559DD428A69359E5758B62DD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C3E7B9DFC71569CBAF85646 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8F2C806EE213DD08C8F7CF2 /* DownloadFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		19E5328113CCCFF8F8D64426 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BD9DDDE38AEF45D431BC630 /* AppRouterTests.swift in Sources */,
+				4F14F11F6A6FB421F1449DE6 /* HomeViewModelTests.swift in Sources */,
+				57081D12D19A3EBC99B42F00 /* LiveExtractionTests.swift in Sources */,
+				378EBD8C047768EF255C52E5 /* URLParsingTests.swift in Sources */,
+				558082825D5EB6E60A37406F /* WebViewPathTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		950CBB9FD3654B44C16A4298 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				65C39BB1D3800565B0EDB682 /* ShareViewController.swift in Sources */,
+				ABB6FA27C156272AA3F6F3F1 /* SharedLinkQueue.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED87503A90AA430E31D8AC1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB346E21B79CCF0CFC7CF368 /* AppRouter.swift in Sources */,
+				8F8353F08A074CF03E725732 /* DouyinExtractor.swift in Sources */,
+				AC2C68E0B31082FA7A763572 /* DownloadManager.swift in Sources */,
+				55A3A3038577F43D3ED99B2D /* Extractor.swift in Sources */,
+				2FC6C8AC63983BCBC1A23CC9 /* ExtractorRegistry.swift in Sources */,
+				7B98DFD69B56F7632371B7A3 /* FileDownloader.swift in Sources */,
+				33146D9D1560174E662941BA /* FlowLayout.swift in Sources */,
+				DA869C24EDE942255389100B /* HTTPClient.swift in Sources */,
+				0694655EE7F2350744FC0245 /* HistoryStore.swift in Sources */,
+				F9C4C5111A87F44B5896C566 /* HomeView.swift in Sources */,
+				184BA93B3B10EC851DFA1AB9 /* HomeViewModel.swift in Sources */,
+				DC68F884A0BD2889C2B75DA0 /* InstagramExtractor.swift in Sources */,
+				28B661646460C845A3AB5D4A /* InstagramLoginView.swift in Sources */,
+				4E12AD9BCFFE60AB35A01196 /* JSON.swift in Sources */,
+				3C43390FC17069A701A174D0 /* LibraryView.swift in Sources */,
+				450FD1F8437828C4CAC34082 /* MediaCardView.swift in Sources */,
+				E66108B6ECE43EE6C79CD7E7 /* MediaFormat.swift in Sources */,
+				0F43CCEAF43A6E2671D1925C /* MediaItem.swift in Sources */,
+				4D0FFDE3D51B59565E21A6BD /* PhotoLibrarySaver.swift in Sources */,
+				D2F24D5B6E879006FEBA7109 /* PlatformBadge.swift in Sources */,
+				5A1F951BE01A099B7615C399 /* PlayerSheet.swift in Sources */,
+				8C5F5910D855FDBE387BF8DB /* RootView.swift in Sources */,
+				D8152C7DCFC3B92FDCBA827D /* SharedLinkQueue.swift in Sources */,
+				261F19F8206932EA56FD8819 /* SourcePlatform.swift in Sources */,
+				49444988209D3F6CDA35AF32 /* String+Parsing.swift in Sources */,
+				7ADED3714E949480BBC0980C /* ThumbnailGenerator.swift in Sources */,
+				9EE9C5CB8699FA79CF44044C /* TikTokExtractor.swift in Sources */,
+				58E0B0D7DEFFE0A85D9305D0 /* TumblrExtractor.swift in Sources */,
+				9E13ECC4875656502EC63B46 /* VideoDownApp.swift in Sources */,
+				DFC8FBA6EC7C42D353E66C76 /* VideoMuxer.swift in Sources */,
+				F63F461AB288A9B47C023331 /* WebViewFetcher.swift in Sources */,
+				402F498226A5D4FF15255A05 /* XExtractor.swift in Sources */,
+				E3968A97022FF50005C6E35C /* YouTubeExtractor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		23F6214B6AD94FF863435AA6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EC37CF6415CEDDF682F66B6A /* VideoDown */;
+			targetProxy = E5A4C910FB911AACE09A5F92 /* PBXContainerItemProxy */;
+		};
+		643FA78C0B2C1891608BF81C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 557A1FE66451E5F0A43C7711 /* VideoDownShare */;
+			targetProxy = C41B2505318B8A026B8E3A60 /* PBXContainerItemProxy */;
+		};
+		FF543399359FFCB3DBE257B5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EC37CF6415CEDDF682F66B6A /* VideoDown */;
+			targetProxy = 24B901A341003B9DF35A4E00 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		102DBCA10673FD9927811B60 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VideoDown;
+			};
+			name = Debug;
+		};
+		33394A5FFCEE33878192A398 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VideoDown.app/VideoDown";
+			};
+			name = Debug;
+		};
+		4DAD3D39C120F91008C082F7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VideoDown/VideoDown.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = VideoDown/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		831ADB54A3245C503CB4831A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = L4VM8S6JNH;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8C3A1642FBF93EB1D19BCD28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = VideoDown;
+			};
+			name = Release;
+		};
+		9C74A6DD7C7A104A4FA0F64A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = L4VM8S6JNH;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AED6C6839BA613D4D8876DF3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VideoDownShare/VideoDownShare.entitlements;
+				INFOPLIST_FILE = VideoDownShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.share;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C5446588CE6A41E373856D54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/VideoDown.app/VideoDown";
+			};
+			name = Release;
+		};
+		FBB4FEBE5A731E1240DD0BAF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VideoDownShare/VideoDownShare.entitlements;
+				INFOPLIST_FILE = VideoDownShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown.share;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FD3E255207684CCF403A2A5A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VideoDown/VideoDown.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = VideoDown/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zappy.videodown;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		038B29B3CD3FCF9F775C81E0 /* Build configuration list for PBXNativeTarget "VideoDownShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FBB4FEBE5A731E1240DD0BAF /* Debug */,
+				AED6C6839BA613D4D8876DF3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0D0B3EBFCF922DB09E3734D7 /* Build configuration list for PBXNativeTarget "VideoDownTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				33394A5FFCEE33878192A398 /* Debug */,
+				C5446588CE6A41E373856D54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		1178D69FECED2BC3D6BF077B /* Build configuration list for PBXNativeTarget "VideoDownUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				102DBCA10673FD9927811B60 /* Debug */,
+				8C3A1642FBF93EB1D19BCD28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3CC7967C668E20DF7755AC89 /* Build configuration list for PBXNativeTarget "VideoDown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DAD3D39C120F91008C082F7 /* Debug */,
+				FD3E255207684CCF403A2A5A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADC838BE2DD86EB223A54C43 /* Build configuration list for PBXProject "VideoDown" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				831ADB54A3245C503CB4831A /* Debug */,
+				9C74A6DD7C7A104A4FA0F64A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 97533A75ACFE2DCD0CE09999 /* Project object */;
+}
